@@ -6,7 +6,10 @@
 
 uint8_t memory[4096];
 uint8_t display[64*32];
-uint16_t *program_counter = 0x200;                // pointer to current instructions
+// pointer to current instructions in memory
+uint16_t *program_counter = 0x200;
+//
+// stack only holds return addresses, saved Program Counter values
 std::stack<uint16_t> chip8_stack;   // pointer to top of the stack
 
 
@@ -51,6 +54,9 @@ int main (int argc, char* argv[]) {
     SDL_DestroyWindow(window);
     SDL_Quit();
     return 0;
+
+  // TODO: Load ROM into CHIP8 memory
+  // memcpy(*memory, ROM, sizeof(ROM))
 }
 
 

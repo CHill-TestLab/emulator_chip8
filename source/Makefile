@@ -1,10 +1,9 @@
 CXX = g++
 CXXFLAGS = -std=c++17 -Wall -g
-LIBS = -lSDL3
 TARGET = chip8
-SOURCES = main.cpp
-OBJECTS = main.o
-ASM_FILES = main.s
+SOURCES = opcodes.cpp 
+OBJECTS = opcodes.o
+ASM_FILES = opcodes.s
 
 all: $(TARGET) $(ASM_FILES)
 
