@@ -1,5 +1,14 @@
 
-<script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.esm.min.js"></script>
+```mermaid
+flowchart TD
+    A[Start] --> B{Is input valid?}
+    B -->|Yes| C[Process data]
+    B -->|No| D[Throw error]
+    C --> E[Save to database]
+    D --> F[Return error message]
+    E --> G[Return success]
+```
+
 
 35 two byte opcodes             | unsigned short opcode;opcode
 
