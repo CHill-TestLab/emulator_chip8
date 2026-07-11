@@ -1,12 +1,8 @@
 
 ```mermaid
 flowchart TD
-    A[Start] --> B{Is input valid?}
-    B -->|Yes| C[Process data]
-    B -->|No| D[Throw error]
-    C --> E[Save to database]
-    D --> F[Return error message]
-    E --> G[Return success]
+    A[Start] --> B{}
+    B -->|| C[]
 ```
 
 
