@@ -1,8 +1,8 @@
 
 ```mermaid
 flowchart TD
-    A[Start] --> B{}
-    B -->|| C[]
+    A[Start] --> B{C}
+    B -->|B| C[C]
 ```
 
 
