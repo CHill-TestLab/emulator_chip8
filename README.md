@@ -1,4 +1,6 @@
 
+<script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.esm.min.js"></script>
+
 35 two byte opcodes             | unsigned short opcode;opcode
 
 4K memory                       | unsigned char memory[4096];
