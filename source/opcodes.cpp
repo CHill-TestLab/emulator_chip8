@@ -6,13 +6,32 @@
 #include <stack>
 #include <cstring>
 
-uint8_t memory[4096];
-uint8_t display[64*32];
-char *program_counter;
-std::stack<uint16_t> chip8_stack;
 
-// Load Font to Memory
-constexpr uint8_t fontset[80] = {
+int main(){
+
+  // CHIP8 Specifications
+  uint8_t memory[0x1000];
+  uint8_t display[64*32];
+  char *program_counter;            // points to current instructions
+  uint16_t *index_register;         // 
+  uint8_t delay_timer;              // 60HZ
+  uint8_t sound_timer;              // if !0 beep
+  uint8_t variable_register[0xF];
+  std::stack<uint16_t> chip8_stack;
+
+  
+  load_rom(std::istringstream prompt_user(););
+  while () {
+    uint16_t fetch(opcode);
+    uint16_t decode(opcode);
+    execute();
+
+  }
+
+}
+
+constexpr uint8_t fontset_size = 80;
+constexpr uint8_t fontset[fontset_size] = {
   0xF0, 0x90, 0x90, 0x90, 0xF0, // 0
   0x20, 0x60, 0x20, 0x20, 0x70, // 1
   0xF0, 0x10, 0xF0, 0x80, 0xF0, // 2
@@ -30,72 +49,74 @@ constexpr uint8_t fontset[80] = {
   0xF0, 0x80, 0xF0, 0x80, 0xF0, // E
   0xF0, 0x80, 0xF0, 0x80, 0x80  // F
 };
-
 constexpr size_t FONTSET_START = 0x50;
 
+// ROM Retrieval
+
 // Prompt User for ROM
-void prompt_user(){
+ prompt_user() {
   std::string path;
+  std::istringstream file;
   std::cout << "File Path: " << std::endl;
   std::getline(std::cin, path);
+ 
+  if (!file) {
+    std::cerr << "Path: " << path << "Failed \n";
+    prompt_user();
+  }
 }
-if (!file) {
-  std::cerr << "Path: " << path << "Failed \n";
-  prompt_user();
-}
+// FILE passes to memory
+
 
 //  Load ROM to Memory
+load_rom() {
+  namespace fs = std::filesystem;
+  constexpr size_t ROM_Start = 0x200;
 
-namespace fs = std::filesystem;
-constexpr size_t ROM_Start = 0x200;
+  std::ifstream file(path, std::ios::binary);
+  if (!file) throw std::runtime_error("File Error");
 
-std::ifstream file(path, std::ios::binary);
-if (!file) throw std::runtime_error("File Error");
+  auto size = fs::file_size(prompt_user();); 
 
-auto size = fs::file_size(path); 
+  if (ROM_Start + size > sizeof(memory))
+    throw std::runtime_error("File too large for array");
 
-if (ROM_Start + size > sizeof(memory))
-  throw std::runtime_error("File too large for array");
+  file.read(static_cast<char*>(memory) + ROM_Start, size);
+};
 
-file.read(reinterpret_cast<char*>(memory) + ROM_Start, size);
+// Fetch - get 
 
-
-// Fetch
-
-bool fetch() {
-  *program_counter = memory[ROM_Start];
+fetch() {
+  opcode = ROM_Start;
+  *program_counter = memory[opcode];
   std::cout << "Opcode: " << *program_counter << std::endl;
-  return *program_counter;
 }
 
-
-
-
-
 //Decode Section
-
-switch (*program_counter) {
-  case 00E0: // set all pixels to 0
-    memset(*display, 0, sizeof(display));
-    std::cout << "Memset =" << memset << std::endl;
-    break;
-  case '1NNN': // set PC to NNN
-    //  *program_counter =
-    //
-    break;
-  case 'set_regVX': // any general register
-    break; 
-  case 'add_regV'X : // any general register
-    break;
-  case 'set_regindex':
-    break;
-  case 'draw':
-    break;
-  case 'clear_screen':
-    break;
-  case 'clear_screen':
-    break;
-  case 'clear_screen':
-    break;
-
+decode() {
+  //switch (*program_counter) {
+  //  case 00E0: // set all pixels to 0
+  //    memset(*display, 0, sizeof(display));
+  //    std::cout << "Memset =" << memset << std::endl;
+  //    break;
+  //  case '1NNN': // set PC to NNN
+  //    //  *program_counter =
+  //    //
+  //    break;
+  //  case 'set_regVX': // any general register
+  //    break; 
+  //  case 'add_regV'X : // any general register
+  //    break;
+  //  case 'set_regindex':
+  //    break;
+  //  case 'draw':
+  //    break;
+  //  case 'clear_screen':
+  //    break;
+  //  case 'clear_screen':
+  //    break;
+  //  case 'clear_screen':
+  //    break;
+  //
+  //}
 }
