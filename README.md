@@ -1,4 +1,11 @@
 
+```mermaid
+flowchart TD
+    A[Start] --> B{C}
+    B -->|B| C[C]
+```
+
+
 35 two byte opcodes             | unsigned short opcode;opcode
 
 4K memory                       | unsigned char memory[4096];
