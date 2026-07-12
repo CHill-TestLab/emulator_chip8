@@ -16,7 +16,7 @@ int main(){
   uint16_t *index_register;         // 
   uint8_t delay_timer;              // 60HZ
   uint8_t sound_timer;              // if !0 beep
-  uint8_t variable_register[0xF];
+  uint8_t variable_register[0x10];
   std::stack<uint16_t> chip8_stack;
 
   
@@ -24,8 +24,6 @@ int main(){
   while () {
     uint16_t fetch(opcode);
     uint16_t decode(opcode);
-    execute();
-
   }
 
 }
@@ -73,10 +71,10 @@ load_rom() {
   namespace fs = std::filesystem;
   constexpr size_t ROM_Start = 0x200;
 
-  std::ifstream file(path, std::ios::binary);
+  file(path, std::ios::binary);
   if (!file) throw std::runtime_error("File Error");
 
-  auto size = fs::file_size(prompt_user();); 
+  auto size = fs::file_size(file); 
 
   if (ROM_Start + size > sizeof(memory))
     throw std::runtime_error("File too large for array");
