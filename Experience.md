@@ -23,3 +23,21 @@ However, given SDL was just a means to generate a renderer and window - I was ha
 Completed Window & Renderer:
 ![[Pasted image 20260619065602.png]]
 
+
+Fetch
+	Where in ROM is instruction
+		How does it get to Program Counter?
+		`From ROM get opcode `
+	Point to Program Counter
+	Read Instruction from program Counter
+	Compare against Opcodes
+	
+
+Opcodes (decode)
+	This is the decode cycle
+	Still need to make the fetch portion
+
+clear_screen
+	for the 64x32 display set each pixel to 0
+	`void *memset(void *str, int c, size_t n);`
+	

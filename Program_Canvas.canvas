@@ -1,0 +1,8 @@
+{
+	"nodes":[
+		{"id":"764f83911be2b188","type":"text","text":"Prompt User For ROM\n- Point to ","x":-200,"y":-320,"width":400,"height":110},
+		{"id":"ea68a32b2a6a06f8","type":"text","text":"Initialise variables & Font\n- memory\n- display\n- program counter\n- [index reg](https://en.wikipedia.org/wiki/Index_register)\n- stack\n- delay timer\n- sound timer\n- variable reg\n- ","x":-200,"y":-680,"width":400,"height":320},
+		{"id":"afc697630154046d","type":"text","text":"Use Mermaid to create a better canvas for showcasing","x":-280,"y":-800,"width":700,"height":50}
+	],
+	"edges":[]
+}
