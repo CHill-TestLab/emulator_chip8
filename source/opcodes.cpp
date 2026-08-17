@@ -8,24 +8,23 @@
 
 // prototypes
 std::string get_filepath();
-
 std::bool check_file(path);
-
 std::bool load_rom(void);
 fetch()
 decode()
 
 int main(){
-
-  // CHIP8 Specifications
-  uint8_t memory[0x1000];
-  uint8_t display[64*32];
-  char *program_counter;            // points to current instructions
-  uint16_t *index_register;         // 
-  uint8_t delay_timer;              // 60HZ
-  uint8_t sound_timer;              // if !0 beep
-  uint8_t variable_register[0x10];
-  std::stack<uint16_t> chip8_stack;
+  class CHIP8{
+    // CHIP8 Specifications
+    uint8_t memory[0x1000];
+    uint8_t display[64*32]{};
+    char *program_counter;            // points to current instructions
+    uint16_t *index_register;         // 
+    uint8_t delay_timer;              // 60HZ
+    uint8_t sound_timer;              // if !0 beep
+    uint8_t variable_register[0x10];
+    std::stack<uint16_t> chip8_stack;
+  };
 
   constexpr uint8_t fontset_size = 80;
   constexpr uint8_t fontset[fontset_size] = {
