@@ -1,23 +1,20 @@
 CXX = g++
-CXXFLAGS = -std=c++17 -Wall -g
-TARGET = chip8
-SOURCES = opcodes.cpp 
-OBJECTS = opcodes.o
-ASM_FILES = opcodes.s
+CXXFLAGS = -std=c++17 -Wall -Iinclude
+LDFLAGS = -lSDL2
 
-all: $(TARGET) $(ASM_FILES)
+SRC_DIR = src
+OBJ_DIR = build
+BIN = chip8
 
-# Link object files to create the executable
-$(TARGET): $(OBJECTS)
-	$(CXX) $(CXXFLAGS) -o $@ $(OBJECTS) $(LIBS)
+SRCS = $(wildcard $(SRC_DIR)/*.cpp)
+OBJS = $(patsubst $(SRC_DIR)/%.cpp, $(OBJ_DIR)/%.o, $(SRCS))
 
-# Standard compilation: .cpp -> .o
-%.o: %.cpp
+$(BIN): $(OBJS)
+	$(CXX) $(OBJS) -o $@ $(LDFLAGS)
+
+$(OBJ_DIR)/%.o: $(SRC_DIR)/%.cpp
+	@mkdir -p $(OBJ_DIR)
 	$(CXX) $(CXXFLAGS) -c $< -o $@
 
-# Assembly generation: .cpp -> .s
-%.s: %.cpp
-	$(CXX) -S $(CXXFLAGS) $< -o $@
-
 clean:
-	rm -f $(TARGET) $(OBJECTS) $(ASM_FILES)
+	rm -rf $(OBJ_DIR) $(BIN)

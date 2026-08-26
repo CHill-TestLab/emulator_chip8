@@ -8,10 +8,10 @@
 
 // prototypes
 std::string get_filepath();
-std::bool check_file(path);
-std::bool load_rom(void);
-fetch()
-decode()
+bool check_file(std::filesystem::path);
+bool load_rom(void);
+bool fetch(); //temporary prototype - adjust datatype
+bool decode(); //temporary prototype - adjust datatype
 
 int main(){
   class CHIP8{
@@ -24,6 +24,17 @@ int main(){
     uint8_t sound_timer;              // if !0 beep
     uint8_t variable_register[0x10];
     std::stack<uint16_t> chip8_stack;
+    }
+
+  // flow of program
+  std::string file_path = get_filepath();
+  load_rom(file_path);
+  // main loop
+  while(TRUE) {
+    fetch(*program_counter);
+    decode(*program_counter);
+
+  }
   };
 
   constexpr uint8_t fontset_size = 80;
@@ -50,72 +61,71 @@ int main(){
 // ROM Retrieval
 
 // Prompt User for ROM
-  get_filepath() {
+  get_filepath(); {
     std::string path;
     std::cout << "File Path: " << std::endl;
     std::getline(std::cin, path);
 
-    if (!path) {
+    if (!std::filesystem::exists(path)) {
       std::cerr << "Path: " << path << "Failed \n";
     }
     return path;
   }
 
-  check_file(path) {
-    std::vector<std::byte>
-    file(path, std::ios::binary);
-    if (!file) throw std::runtime_error("File Error");
-  }
-
 //  Load ROM to Memory
-load_rom() {
+load_rom(); {
   namespace fs = std::filesystem;
   constexpr size_t ROM_Start = 0x200;
 
-  check_file(path);
-
+  check_file(); {
+    std::vector<std::byte>
+    file(file_path, std::ios::binary);
+    if (!file_path) throw std::runtime_error("File Error");
+  }
   auto size = fs::file_size(file); 
 
   if (ROM_Start + size > sizeof(memory))
-    throw std::runtime_error("File too large for array");
+    throw std::runtime_error("File too large for array"); // Maybe just increase the size?
 
   file.read(static_cast<char*>(memory) + ROM_Start, size);
-
 };
 
 // Fetch - get 
 
-fetch() {
+fetch(); {
   opcode = ROM_Start;
   *program_counter = memory[opcode];
   std::cout << "Opcode: " << *program_counter << std::endl;
+
+  uint8_t nib1 = (opcode & 0xF000) >> 12;
+  uint8_t nib2 = (opcode & 0x0F00) >> 8;
+  uint8_t nib3 = (opcode & 0x00F0) >> 4;
+  uint8_t nib4 = (opcode & 0x000F);
+  uint8_t 
+  uint16_t addr = (opcode & 0x0FFF);
 }
 
 //Decode Section
-decode() {
-  //switch (*program_counter) {
-  //  case 00E0: // set all pixels to 0
-  //    memset(*display, 0, sizeof(display));
-  //    std::cout << "Memset =" << memset << std::endl;
-  //    break;
-  //  case '1NNN': // set PC to NNN
-  //    //  *program_counter =
-  //    //
-  //    break;
-  //  case 'set_regVX': // any general register
-  //    break; 
-  //  case 'add_regV'X : // any general register
-  //    break;
-  //  case 'set_regindex':
-  //    break;
-  //  case 'draw':
-  //    break;
-  //  case 'clear_screen':
-  //    break;
-  //  case 'clear_screen':
-  //    break;
-  //  case 'clear_screen':
-  //    break;
-  //
-  //}
+decode(); {
+  opcode
+  switch (*program_counter) {
+    case 00E0: // set all display pixels to 0
+      memset(*display, 0, sizeof(display));
+      std::cout << "Memset =" << memset << std::endl;
+      break;
+
+    case '1NNN': // set PC to NNN
+      //  *program_counter =
+      //
+      break;
+    case 'set_regVX': // any general register
+      break; 
+    case 'add_regV'X : // any general register
+      break;
+    case 'set_regindex':
+      break;
+    case 'draw':
+      break;
+  }
+}
 }

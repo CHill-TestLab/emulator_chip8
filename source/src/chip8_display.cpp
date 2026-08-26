@@ -2,12 +2,11 @@
 
 // This will need some adjustment and personalisation
 // Overall it is quite straightforward
-// 
-// 
-// 
+// SDL_Window | SDL_Renderer | SDL_Event = data types
+// SDL: SDL_PollEvent, SDL_SetRenderDrawColor etc. are functions
 // 
 int main() {
-  SDL2_Init(SDL_INIT_VIDEO);
+  SDL_Init(SDL_INIT_VIDEO);
 
   SDL_Window* window = SDL_CreateWindow(
     "CHIP-8", // Get ROM Name and make title
@@ -16,6 +15,7 @@ int main() {
     SDL_WINDOW_SHOWN
   );
 
+  bool framebuffer[32][64]; //temporary for testing
   SDL_Renderer* renderer = SDL_CreateRenderer(window, -1, SDL_RENDERER_ACCELERATED);
 
   bool running = true;
@@ -28,10 +28,10 @@ int main() {
     SDL_SetRenderDrawColor(renderer, 0, 0, 0, 255); // black
     SDL_RenderClear(renderer);
 
-    SDL_SetRenderDrawColor(renderer 255, 255, 255, 255); // white
+    SDL_SetRenderDrawColor(renderer, 255, 255, 255, 255); // white
     for (int y = 0; y < 32; y++) {
       for (int x = 0; x < 64; x++) {
-        if (framebuffer[y][x] {
+        if (framebuffer[y][x]) {
           SDL_Rect pixel = {x * 10, y * 10, 10, 10};
           SDL_RenderFillRect(renderer, &pixel);
         }
