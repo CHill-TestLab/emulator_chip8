@@ -22,7 +22,7 @@ int main(){
     uint16_t *index_register;         // 
     uint8_t delay_timer;              // 60HZ
     uint8_t sound_timer;              // if !0 beep
-    uint8_t variable_register[0x10];
+    uint8_t variable_register[0xF];
     std::stack<uint16_t> chip8_stack;
     }
 
@@ -123,9 +123,25 @@ fetch(); {
       *program_counter = addr;
 
     case 3:
-      
-  }
+      switch(variable_register[nib2] == opval;) {
+          *program_counter + 2;
+      }
 
+    case 4: 
+      switch(variable_register[nib2] != opval;) {
+        *program_counter + 2;
+      }
+
+    case 5:
+      switch(variable_register[nib2] == variable_register[nib3];) {
+        *program_counter + 2;
+      }
+      
+    case 6:
+      variable_register[nib2] = variable_register[nib3];
+
+    case 7:
+      variable_register[nib2] = variable_register[nib3] + addr;
 }
 
 
