@@ -97,35 +97,60 @@ fetch(); {
   *program_counter = memory[opcode];
   std::cout << "Opcode: " << *program_counter << std::endl;
 
+  // Segment opcodes
   uint8_t nib1 = (opcode & 0xF000) >> 12;
   uint8_t nib2 = (opcode & 0x0F00) >> 8;
   uint8_t nib3 = (opcode & 0x00F0) >> 4;
   uint8_t nib4 = (opcode & 0x000F);
-  uint8_t 
-  uint16_t addr = (opcode & 0x0FFF);
+  uint8_t opval= (opcode & 0x00FF);
+  uint16_t addr= (opcode & 0x0FFF);
+
+  switch(nib1) {
+    case 0:
+      switch(nib4) {
+        case 0:
+          clear_screen();
+        case E: //return from subroutine
+          *program_counter = chip8_stack.top();
+          chip8_stack.pop();
+          
+      }
+    case 1: //jump
+      *program_counter = addr;
+
+    case 2: //call subroutine
+      chip8_stack.push(*program_counter + 1);
+      *program_counter = addr;
+
+    case 3:
+      
+  }
+
 }
+
+
 
 //Decode Section
-decode(); {
-  opcode
-  switch (*program_counter) {
-    case 00E0: // set all display pixels to 0
-      memset(*display, 0, sizeof(display));
-      std::cout << "Memset =" << memset << std::endl;
-      break;
-
-    case '1NNN': // set PC to NNN
-      //  *program_counter =
-      //
-      break;
-    case 'set_regVX': // any general register
-      break; 
-    case 'add_regV'X : // any general register
-      break;
-    case 'set_regindex':
-      break;
-    case 'draw':
-      break;
-  }
-}
+// decode(); {
+//  opcode
+//  switch (*program_counter) {
+//    case 00E0: // set all display pixels to 0
+//      memset(*display, 0, sizeof(display));
+//      std::cout << "Memset =" << memset << std::endl;
+//      break;
+//
+//    case '1NNN': // set PC to NNN
+//      //  *program_counter =
+//      //
+//      break;
+//    case 'set_regVX': // any general register
+//      break; 
+//    case 'add_regV'X : // any general register
+//      break;
+//    case 'set_regindex':
+//      break;
+//    case 'draw':
+//      break;
+//  }
+//}
 }
