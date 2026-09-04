@@ -99,11 +99,11 @@ fetch(); {
 
   // Segment opcodes
   uint8_t nib1 = (opcode & 0xF000) >> 12;
-  uint8_t nib2 = (opcode & 0x0F00) >> 8;
-  uint8_t nib3 = (opcode & 0x00F0) >> 4;
-  uint8_t nib4 = (opcode & 0x000F);
-  uint8_t opval= (opcode & 0x00FF);
-  uint16_t addr= (opcode & 0x0FFF);
+  uint8_t nib2 = (opcode & 0x0F00) >> 8; // X
+  uint8_t nib3 = (opcode & 0x00F0) >> 4; // Y
+  uint8_t nib4 = (opcode & 0x000F);      // N
+  uint8_t opval= (opcode & 0x00FF);      // NN
+  uint16_t addr= (opcode & 0x0FFF);      // NNN
 
   switch(nib1) {
     case 0:
@@ -122,17 +122,17 @@ fetch(); {
       chip8_stack.push(*program_counter + 1);
       *program_counter = addr;
 
-    case 3:
+    case 3: // if Vx == kk skip next instruction
       switch(variable_register[nib2] == opval;) {
           *program_counter + 2;
       }
 
-    case 4: 
+    case 4: // if Vx != kk skip next instruction
       switch(variable_register[nib2] != opval;) {
         *program_counter + 2;
       }
 
-    case 5:
+    case 5: // 
       switch(variable_register[nib2] == variable_register[nib3];) {
         *program_counter + 2;
       }
@@ -142,6 +142,26 @@ fetch(); {
 
     case 7:
       variable_register[nib2] = variable_register[nib3] + addr;
+
+    case 8:
+      switch(nib4) {
+        case 0:
+          variable_register[nib2] = variable_register[nib3];
+
+        case 1:
+          
+        case 2:
+        case 3:
+        case 4:
+        case 5:
+        case 6:
+        case 7:
+        case 8:
+        case 9:
+        case 10:
+        case 11:
+    
+      }
 }
 
 
