@@ -91,7 +91,7 @@ load_rom(); {
 };
 
 // Fetch - get 
-
+// while()
 fetch(); {
   opcode = ROM_Start;
   *program_counter = memory[opcode];
@@ -132,29 +132,34 @@ fetch(); {
         *program_counter + 2;
       }
 
-    case 5: // 
+    case 5: // if Vx == Vy skip next instruction 
       switch(variable_register[nib2] == variable_register[nib3];) {
         *program_counter + 2;
       }
       
-    case 6:
+    case 6: // Set Vx = kk
       variable_register[nib2] = variable_register[nib3];
 
-    case 7:
-      variable_register[nib2] = variable_register[nib3] + addr;
+    case 7: // Set Vx = Vx + kk
+      variable_register[nib2] = variable_register[nib2] + addr;
 
     case 8:
       switch(nib4) {
         case 0:
           variable_register[nib2] = variable_register[nib3];
 
-        case 1:
-          
-        case 2:
-        case 3:
-        case 4:
-        case 5:
-        case 6:
+        case 1: // Vx = Vx OR Vy
+          variable_register[nib2] = nib2 | 
+        case 2: // Vx = Vx AND Vy:
+
+        case 3: // Vx = Vx XOR Vy
+
+        case 4: // Vx = Vx ADD Vy
+
+        case 5: // Vx = Vx SUB Vy 
+
+        case 6: // Vx = Vx SHR 1
+
         case 7:
         case 8:
         case 9:
