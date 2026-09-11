@@ -149,19 +149,19 @@ fetch(); {
           variable_register[nib2] = variable_register[nib3];
 
         case 1: // Vx = Vx OR Vy
-          variable_register[nib2] = nib2 | 
+          variable_register[nib2] = nib2 | nib3; 
         case 2: // Vx = Vx AND Vy:
-
+          variable_register[nib2] = nib2 & nib3;
         case 3: // Vx = Vx XOR Vy
-
+          variable_register[nib2] = nib2 ^ nib3;
         case 4: // Vx = Vx ADD Vy
-
+          
         case 5: // Vx = Vx SUB Vy 
 
         case 6: // Vx = Vx SHR 1
 
         case 7:
-        case 8:
+        case 8::
         case 9:
         case 10:
         case 11:
