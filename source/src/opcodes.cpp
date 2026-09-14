@@ -150,13 +150,28 @@ fetch(); {
 
         case 1: // Vx = Vx OR Vy
           variable_register[nib2] = nib2 | nib3; 
+
         case 2: // Vx = Vx AND Vy:
           variable_register[nib2] = nib2 & nib3;
+
         case 3: // Vx = Vx XOR Vy
           variable_register[nib2] = nib2 ^ nib3;
+
         case 4: // Vx = Vx ADD Vy
-          
+          int sum = nib2 + nib3
+          switch(sum){
+            case sum > 255:
+              variable_register[nib2] = sum - 255;
+              variable_register[0xf] = 1;
+
+            case sum =< 255:
+              variable_register[nib2] = sum;
+              variable_register[0xf] = 0;
+            }
+        
         case 5: // Vx = Vx SUB Vy 
+          if (nib2 > nib3)
+          variable_register[nib2] = nib2 - nib3
 
         case 6: // Vx = Vx SHR 1
 
