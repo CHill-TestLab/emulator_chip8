@@ -192,30 +192,3 @@ fetch(); {
     
       }
 }
-
-
-
-//Decode Section
-// decode(); {
-//  opcode
-//  switch (*program_counter) {
-//    case 00E0: // set all display pixels to 0
-//      memset(*display, 0, sizeof(display));
-//      std::cout << "Memset =" << memset << std::endl;
-//      break;
-//
-//    case '1NNN': // set PC to NNN
-//      //  *program_counter =
-//      //
-//      break;
-//    case 'set_regVX': // any general register
-//      break; 
-//    case 'add_regV'X : // any general register
-//      break;
-//    case 'set_regindex':
-//      break;
-//    case 'draw':
-//      break;
-//  }
-//}
-}
