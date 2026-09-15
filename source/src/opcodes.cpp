@@ -34,7 +34,7 @@ int main(){
     fetch(*program_counter);
     decode(*program_counter);
 
-  }
+   }
   };
 
   constexpr uint8_t fontset_size = 80;
@@ -90,7 +90,6 @@ load_rom(); {
   file.read(static_cast<char*>(memory) + ROM_Start, size);
 };
 
-// Fetch - get 
 // while()
 fetch(); {
   opcode = ROM_Start;
@@ -157,8 +156,8 @@ fetch(); {
         case 3: // Vx = Vx XOR Vy
           variable_register[nib2] = nib2 ^ nib3;
 
-        case 4: // Vx = Vx ADD Vy
-          int sum = nib2 + nib3
+        case 4: // Vx = Vx ADD Vy | only lowest 8 bits (255) are stored
+          int sum = nib2 + nib3;
           switch(sum){
             case sum > 255:
               variable_register[nib2] = sum - 255;
@@ -170,12 +169,22 @@ fetch(); {
             }
         
         case 5: // Vx = Vx SUB Vy 
-          if (nib2 > nib3)
-          variable_register[nib2] = nib2 - nib3
+          if (nib2 > nib3) { 
+            variable_register[0xf] = 1;
+          } else {
+              variable_register[0xf] = 0;
+          } 
+          variable_register[nib2] = variable_register[nib2] - variable_register[nib3];
 
         case 6: // Vx = Vx SHR 1
-
+         uint8_t LSB = (nib2 & 0b0001)
+            if (LSB == 1){
+              variable_register[nib4] = 1;
+          } else } 
+              variable_register[nib4] = 0;
+          }
         case 7:
+
         case 8::
         case 9:
         case 10:
