@@ -184,8 +184,14 @@ fetch(); {
               variable_register[nib4] = 0;
           }
         case 7:
+          if (variable_register[nib3] > variable_register[nib2]) {
+           variable_register[nib4] = 1;
+          } else { 
+              variable_register[nib4] = 0;
+          }
+          variable_register[nib3] = variable_register[nib4] - variable_register[nib3];
 
-        case 8::
+        case 8:
         case 9:
         case 10:
         case 11:
