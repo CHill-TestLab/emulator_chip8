@@ -114,24 +114,24 @@ fetch(); {
           chip8_stack.pop();
           
       }
-    case 1: //jump
+    case 1: // 1NNN | jump 
       *program_counter = addr;
 
-    case 2: //call subroutine
+    case 2: // 2NNN | call subroutine 
       chip8_stack.push(*program_counter + 1);
       *program_counter = addr;
 
-    case 3: // if Vx == kk skip next instruction
+    case 3: // 3XNN | if Vx == kk skip next instruction 
       switch(variable_register[nib2] == opval;) {
           *program_counter + 2;
       }
 
-    case 4: // if Vx != kk skip next instruction
+    case 4: // 4XNN | if Vx != kk skip next instruction
       switch(variable_register[nib2] != opval;) {
         *program_counter + 2;
       }
 
-    case 5: // if Vx == Vy skip next instruction 
+    case 5: // 5XY0 | if Vx == Vy skip next instruction 
       switch(variable_register[nib2] == variable_register[nib3];) {
         *program_counter + 2;
       }
@@ -191,7 +191,8 @@ fetch(); {
           }
           variable_register[nib3] = variable_register[nib4] - variable_register[nib3];
 
-        case 8:
+        case E:
+          variable_register[nib3] = 
         case 9:
         case 10:
         case 11:
