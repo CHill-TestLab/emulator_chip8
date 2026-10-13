@@ -117,16 +117,16 @@ fetch(); {
     case 1: // 1NNN | jump 
       *program_counter = addr;
 
-    case 2: // 2NNN | call subroutine 
+    case 2: // 2nnn | call subroutine 
       chip8_stack.push(*program_counter + 1);
       *program_counter = addr;
 
-    case 3: // 3XNN | if Vx == kk skip next instruction 
+    case 3: // 3xkk | if Vx == kk skip next instruction 
       switch(variable_register[nib2] == opval;) {
           *program_counter + 2;
       }
 
-    case 4: // 4XNN | if Vx != kk skip next instruction
+    case 4: // 4xkk | if Vx != kk skip next instruction
       switch(variable_register[nib2] != opval;) {
         *program_counter + 2;
       }
@@ -144,19 +144,19 @@ fetch(); {
 
     case 8:
       switch(nib4) {
-        case 0:
+        case 0: // 8xy0 | set Vx = Vy
           variable_register[nib2] = variable_register[nib3];
 
-        case 1: // Vx = Vx OR Vy
+        case 1: // 8xy1 | set Vx = Vx OR Vy
           variable_register[nib2] = nib2 | nib3; 
 
-        case 2: // Vx = Vx AND Vy:
+        case 2: // 8xy2 | Vx = Vx AND Vy
           variable_register[nib2] = nib2 & nib3;
 
-        case 3: // Vx = Vx XOR Vy
+        case 3: // 8xy3 |  Vx = Vx XOR Vy
           variable_register[nib2] = nib2 ^ nib3;
 
-        case 4: // Vx = Vx ADD Vy | only lowest 8 bits (255) are stored
+        case 4: // 8xy4 | Vx = Vx ADD Vy | only lowest 8 bits (255) are stored
           int sum = nib2 + nib3;
           switch(sum){
             case sum > 255:
@@ -168,7 +168,7 @@ fetch(); {
               variable_register[0xf] = 0;
             }
         
-        case 5: // Vx = Vx SUB Vy 
+        case 5: // 8xy5 |  Vx = Vx SUB Vy :
           if (nib2 > nib3) { 
             variable_register[0xf] = 1;
           } else {
@@ -176,7 +176,7 @@ fetch(); {
           } 
           variable_register[nib2] = variable_register[nib2] - variable_register[nib3];
 
-        case 6: // Vx = Vx SHR 1
+        case 6: // 8xy6 | Vx = Vx SHR 1
          uint8_t LSB = (nib2 & 0b0001)
             if (LSB == 1){
               variable_register[nib4] = 1;
