@@ -123,17 +123,17 @@ fetch(); {
 
     case 3: // 3xkk | if Vx == kk skip next instruction 
       switch(variable_register[nib2] == opval;) {
-          *program_counter + 2;
+          *program_counter =+ 2;
       }
 
     case 4: // 4xkk | if Vx != kk skip next instruction
       switch(variable_register[nib2] != opval;) {
-        *program_counter + 2;
+        *program_counter =+ 2;
       }
 
     case 5: // 5XY0 | if Vx == Vy skip next instruction 
       switch(variable_register[nib2] == variable_register[nib3];) {
-        *program_counter + 2;
+        *program_counter =+ 2;
       }
       
     case 6: // Set Vx = kk
@@ -179,23 +179,38 @@ fetch(); {
         case 6: // 8xy6 | Vx = Vx SHR 1
          uint8_t LSB = (nib2 & 0b0001)
             if (LSB == 1){
-              variable_register[nib4] = 1;
+              variable_register[0xf] = 1;
           } else } 
-              variable_register[nib4] = 0;
+             variable_register[0xf] = 0;
+            
+            variable_register[nib4] >> 1;  
           }
-        case 7:
+        case 7 // 8xy7 | Vx = Vy
           if (variable_register[nib3] > variable_register[nib2]) {
-           variable_register[nib4] = 1;
+           variable_register[0xf] = 1;
           } else { 
-              variable_register[nib4] = 0;
+              variable_register[0xf] = 0;
           }
           variable_register[nib3] = variable_register[nib4] - variable_register[nib3];
 
-        case E:
-          variable_register[nib3] = 
-        case 9:
-        case 10:
-        case 11:
-    
+        case E: // 8xyE | Vx = Vx SHL 1
+          if (MSB == 1){
+            variable_register[0xf] = 1;
+        } else }
+            variable_register[0xf] = 0;
+
+          variable_register[nib2] << 1;
+
+        case 9: // 9xy0 | Skip next instruction if Vx != Vy
+          if (variable_register[nib2] != variable_register[nib3]) {
+            *program_counter =+ 2;
+    }
+        case A: // Annn | I = nnn
+          index_register = addr;
+
+        case B: // Bnnn | program_counter = nnn + V0
+          *program_counter = addr + variable_register[0x0];
+
+        case C: // 
       }
 }
