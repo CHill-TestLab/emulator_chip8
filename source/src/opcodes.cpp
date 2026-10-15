@@ -5,6 +5,7 @@
 #include <filesystem>
 #include <stack>
 #include <cstring>
+#include <random>
 
 // prototypes
 std::string get_filepath();
@@ -29,6 +30,7 @@ int main(){
   // flow of program
   std::string file_path = get_filepath();
   load_rom(file_path);
+
   // main loop
   while(TRUE) {
     fetch(*program_counter);
@@ -201,16 +203,17 @@ fetch(); {
 
           variable_register[nib2] << 1;
 
-        case 9: // 9xy0 | Skip next instruction if Vx != Vy
-          if (variable_register[nib2] != variable_register[nib3]) {
-            *program_counter =+ 2;
-    }
-        case A: // Annn | I = nnn
-          index_register = addr;
+    case 9: // 9xy0 | Skip next instruction if Vx != Vy
+      if (variable_register[nib2] != variable_register[nib3]) {
+        *program_counter =+ 2;
+}
+    case A: // Annn | I = nnn
+      index_register = addr;
 
-        case B: // Bnnn | program_counter = nnn + V0
-          *program_counter = addr + variable_register[0x0];
+    case B: // Bnnn | program_counter = nnn + V0
+      *program_counter = addr + variable_register[0x0];
 
-        case C: // 
+    case C: // Cxkk | Vx  
+          
       }
 }
