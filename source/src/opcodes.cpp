@@ -224,6 +224,36 @@ fetch(); {
   //
       //
     case E:
+    // Check keyboard
+      switch(nib3)
+        case 9: // Ex9E | PC increased by 2 if value Vx is in down position
+         
+        
+        case A: // ExA1 | PC increase by 2 if value Vx is in up position
+          
+
+    case F:
+
+      switch(nib4):
+        case 7: // Fx07 | Vx = delay_timer value
+          variable_register[nib2] = delay_timer;
+
+        case A: // Fx0A | Wait for keypress store key value in Vx
+  //
+        case 5: // Fx15 | delay_timer = Vx
+          delay_timer = variable_register[nib2];
+
+        case 8: // Fx18 | sound_timer = Vx
+          sound_timer = variable_register[nib2];
+
+        case E: // Fx1E | index_register = index_register + Vx
+          index_register = index_register + variable_register[nib2];
+
+        case 9: // Fx29 | index_register = sprite location for digit Vx
+  // involves the drawing opcode
+  //      index_register =
+  //
+        case 3: // Fx33 |  
 
       }
     
