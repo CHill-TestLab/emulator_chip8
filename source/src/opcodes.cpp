@@ -13,6 +13,9 @@ bool check_file(std::filesystem::path);
 bool load_rom(void);
 bool fetch(); //temporary prototype - adjust datatype
 bool decode(); //temporary prototype - adjust datatype
+//random number generator
+std::mt19937 gen{std::random_device{}()};
+std::uniform_int_distribution<int> d(1, 255);
 
 int main(){
   class CHIP8{
@@ -208,12 +211,20 @@ fetch(); {
         *program_counter =+ 2;
 }
     case A: // Annn | I = nnn
-      index_register = addr;
+      *index_register = addr;
 
     case B: // Bnnn | program_counter = nnn + V0
       *program_counter = addr + variable_register[0x0];
 
-    case C: // Cxkk | Vx  
-          
+    case C: // Cxkk | Vx = random byte & kk  
+      variable_register[nib2] = d(gen) & opval;
+
+    case D: // DRW Vx, Vy, nibble
+      // read n bytes from memory starting at address stored in I
+  //
+      //
+    case E:
+
       }
+    
 }
