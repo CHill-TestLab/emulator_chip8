@@ -217,7 +217,7 @@ fetch(); {
       *program_counter = addr + variable_register[0x0];
 
     case C: // Cxkk | Vx = random byte & kk  
-      variable_register[nib2] = d(gen) & opval;
+      variable_register[nib2] = d(gen) & opval; // NEED TO ADD BINARY 'AND'
 
     case D: // DRW Vx, Vy, nibble
       // read n bytes from memory starting at address stored in I

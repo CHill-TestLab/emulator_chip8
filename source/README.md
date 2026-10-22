@@ -51,5 +51,7 @@ Why Nibbles?
 - For Opcode: Cxkk, a random number is to be generated and added to the value kk
 - I used the C++ <random> library 
 
-
+# Debugger
+- Once I realised how even finishing the Emulator != a working emulator with all ROMs
+- I realised I'm going to need to make my own debugger
 
