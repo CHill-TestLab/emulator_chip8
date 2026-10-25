@@ -6,41 +6,13 @@
 #include <stack>
 #include <cstring>
 #include <random>
+#include <SDL2/SDL.h>
 
-// prototypes
-std::string get_filepath();
-bool check_file(std::filesystem::path);
-bool load_rom(void);
-bool fetch(); //temporary prototype - adjust datatype
-bool decode(); //temporary prototype - adjust datatype
+#include <chip8_display.h>
+
 //random number generator
 std::mt19937 gen{std::random_device{}()};
 std::uniform_int_distribution<int> d(1, 255);
-
-int main(){
-  class CHIP8{
-    // CHIP8 Specifications
-    uint8_t memory[0x1000];
-    uint8_t display[64*32]{};
-    char *program_counter;            // points to current instructions
-    uint16_t *index_register;         // 
-    uint8_t delay_timer;              // 60HZ
-    uint8_t sound_timer;              // if !0 beep
-    uint8_t variable_register[0xF];
-    std::stack<uint16_t> chip8_stack;
-    }
-
-  // flow of program
-  std::string file_path = get_filepath();
-  load_rom(file_path);
-
-  // main loop
-  while(TRUE) {
-    fetch(*program_counter);
-    decode(*program_counter);
-
-   }
-  };
 
   constexpr uint8_t fontset_size = 80;
   constexpr uint8_t fontset[fontset_size] = {
@@ -65,16 +37,6 @@ int main(){
 
 // ROM Retrieval
 
-// Prompt User for ROM
-  get_filepath(); {
-    std::string path;
-    std::cout << "File Path: " << std::endl;
-    std::getline(std::cin, path);
-
-    if (!std::filesystem::exists(path)) {
-      std::cerr << "Path: " << path << "Failed \n";
-    }
-    return path;
   }
 
 //  Load ROM to Memory

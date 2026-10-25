@@ -1,0 +1,8 @@
+{
+	"nodes":[
+		{"id":"acdfdb83a7e0db34","x":-520,"y":-340,"width":280,"height":560,"type":"text","text":"Opcodes\n- [ ] 00E0 - CLS\n- [ ] 00EE - RET\n- [ ] 1nnn - JP addr\n- [ ] 2nnn - CALL addr\n- [ ] 3xkk - "},
+		{"id":"cdb7d978d3e9096c","x":-220,"y":-340,"width":250,"height":60,"type":"text","text":""},
+		{"id":"bb31de0da87e066e","x":30,"y":-340,"width":250,"height":60,"type":"text","text":""}
+	],
+	"edges":[]
+}

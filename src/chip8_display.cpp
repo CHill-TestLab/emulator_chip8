@@ -5,7 +5,7 @@
 // SDL_Window | SDL_Renderer | SDL_Event = data types
 // SDL: SDL_PollEvent, SDL_SetRenderDrawColor etc. are functions
 // 
-int main() {
+int chip8_display() {
   SDL_Init(SDL_INIT_VIDEO);
 
   SDL_Window* window = SDL_CreateWindow(

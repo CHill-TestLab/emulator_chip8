@@ -1,37 +1,55 @@
+# Project:  Chip-8 Emulator
+ - To learn systems programming basics
+ - Fetch, Decode, Execute cycle
+ - Similar to virtualisation; extension of prior study
 
-```mermaid
-flowchart TD
-    A[Start] --> B{C}
-    B -->|B| C[C]
-```
+# Language: C++
+ Wanted to try C++ 
+ Abstracted expandable arrays
+ Required *pointers
+
+# Reference Guides
+
+## tobiasvl's "Guide to making a CHIP-8 emulator"
+Provided a good overview of a CHIP-8
+Untangled some concepts
+
+## Cowgod's Chip-8 Technical Reference
+What I mainly used for writing out all the opcodes and specs
+
+# Lessons Learned
+
+## Bitwise Operations
+- Manipulating bits by using bitwise operators
+
+### Bit Shifting
+- To isolate each nibble (1/2 Byte) left-most bits must be shifted to the right-most position:
+  `  uint8_t nib1 = (opcode & 0xF000) >> 12;
+    uint8_t nib2 = (opcode & 0x0F00) >> 8; // X
+    uint8_t nib3 = (opcode & 0x00F0) >> 4; // Y
+    uint8_t nib4 = (opcode & 0x000F);      // N
+    uint8_t opval= (opcode & 0x00FF);      // NN
+    uint16_t addr= (opcode & 0x0FFF);      // NNN
+`
+## Hexadecimal Notation
+- 0 - F or 0 - 15 || Base 16 numbering system
+- Mathematically (2, 4, 8, 16) it makes sense to think about bytes and opcodes in hexadecimal
+- It is tricky at first, but it makes comprehension of bit shifting much simpler
+
+## SDL Library
+- Read it was used widely and stable
+
+## Randomiser
+- For Opcode: Cxkk, a random number is to be generated and added to the value kk
+- I used the C++ <random> library 
+- rand from the stdlib would have sufficed, but I wanted something with real use cases
+
+# Debugger
+- After reading all ROMs don't automatically work
+- I realised the need for a debugger
+
+- I chose a basic cmdline debugger initially with plans for a GUI if necessary
 
 
-35 two byte opcodes             | unsigned short opcode;opcode
 
-4K memory                       | unsigned char memory[4096];
 
-15 8-bit general registers      | unsigned char V[16];
-
-Index register                  | unsigned short I;
-
-Program Counter                 | unsigned short pc;
-
-Memory Map:
-    Chip 8 interpreter          | 0x000 - 0x1FF
-    Built in 4x5 pixel font set | 0x050 - 0x0A0
-    Program ROM and work RAM    | 0x200 - 0xFFF
-
-Black and White 2048 (64 x 32)  | unsigned char gfx[64 * 32];
-
-Two 8-bit Timer registers:
-
-                                | unsigned char delay_timer;
-                                | unsigned char sound_timer;
-
-Stack is used to remember the current location before a jump:
-                                | unsigned short stack[16];
-Stack Pointer                   | unsigned short sp;
-
-Hex Based Key Pad               | unsigned char key[16];
-
-# emulator_chip8
