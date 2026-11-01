@@ -1,8 +1,5 @@
 #include <iostream>
 #include <string>
-#include <fstream>
-#include <vector>
-#include <filesystem>
 #include <stack>
 #include <cstring>
 #include <random>
@@ -14,50 +11,7 @@
 std::mt19937 gen{std::random_device{}()};
 std::uniform_int_distribution<int> d(1, 255);
 
-  constexpr uint8_t fontset_size = 80;
-  constexpr uint8_t fontset[fontset_size] = {
-    0xF0, 0x90, 0x90, 0x90, 0xF0, // 0
-    0x20, 0x60, 0x20, 0x20, 0x70, // 1
-    0xF0, 0x10, 0xF0, 0x80, 0xF0, // 2
-    0xF0, 0x10, 0xF0, 0x10, 0xF0, // 3
-    0x90, 0x90, 0xF0, 0x10, 0x10, // 4
-    0xF0, 0x80, 0xF0, 0x10, 0xF0, // 5
-    0xF0, 0x80, 0xF0, 0x90, 0xF0, // 6
-    0xF0, 0x10, 0x20, 0x40, 0x40, // 7
-    0xF0, 0x90, 0xF0, 0x90, 0xF0, // 8
-    0xF0, 0x90, 0xF0, 0x10, 0xF0, // 9
-    0xF0, 0x90, 0xF0, 0x90, 0x90, // A
-    0xE0, 0x90, 0xE0, 0x90, 0xE0, // B
-    0xF0, 0x80, 0x80, 0x80, 0xF0, // C
-    0xE0, 0x90, 0x90, 0x90, 0xE0, // D
-    0xF0, 0x80, 0xF0, 0x80, 0xF0, // E
-    0xF0, 0x80, 0xF0, 0x80, 0x80  // F
-  };
-  constexpr size_t FONTSET_START = 0x50;
 
-// ROM Retrieval
-
-  }
-
-//  Load ROM to Memory
-load_rom(); {
-  namespace fs = std::filesystem;
-  constexpr size_t ROM_Start = 0x200;
-
-  check_file(); {
-    std::vector<std::byte>
-    file(file_path, std::ios::binary);
-    if (!file_path) throw std::runtime_error("File Error");
-  }
-  auto size = fs::file_size(file); 
-
-  if (ROM_Start + size > sizeof(memory))
-    throw std::runtime_error("File too large for array"); // Maybe just increase the size?
-
-  file.read(static_cast<char*>(memory) + ROM_Start, size);
-};
-
-// while()
 fetch(); {
   opcode = ROM_Start;
   *program_counter = memory[opcode];
@@ -76,52 +30,66 @@ fetch(); {
       switch(nib4) {
         case 0:
           clear_screen();
+          break;
+        
         case E: //return from subroutine
           *program_counter = chip8_stack.top();
           chip8_stack.pop();
+          break;
           
       }
     case 1: // 1NNN | jump 
       *program_counter = addr;
+      break;
 
     case 2: // 2nnn | call subroutine 
       chip8_stack.push(*program_counter + 1);
       *program_counter = addr;
+      break;
 
     case 3: // 3xkk | if Vx == kk skip next instruction 
       switch(variable_register[nib2] == opval;) {
           *program_counter =+ 2;
+          break;
       }
 
     case 4: // 4xkk | if Vx != kk skip next instruction
       switch(variable_register[nib2] != opval;) {
         *program_counter =+ 2;
+        break;
       }
 
     case 5: // 5XY0 | if Vx == Vy skip next instruction 
       switch(variable_register[nib2] == variable_register[nib3];) {
         *program_counter =+ 2;
+        break;
       }
       
     case 6: // Set Vx = kk
       variable_register[nib2] = variable_register[nib3];
+      break;
 
     case 7: // Set Vx = Vx + kk
       variable_register[nib2] = variable_register[nib2] + addr;
+      break;
 
     case 8:
       switch(nib4) {
         case 0: // 8xy0 | set Vx = Vy
           variable_register[nib2] = variable_register[nib3];
+          break;
 
         case 1: // 8xy1 | set Vx = Vx OR Vy
-          variable_register[nib2] = nib2 | nib3; 
+          variable_register[nib2] = nib2 | nib3;
+          break;
 
         case 2: // 8xy2 | Vx = Vx AND Vy
           variable_register[nib2] = nib2 & nib3;
+          break;
 
         case 3: // 8xy3 |  Vx = Vx XOR Vy
           variable_register[nib2] = nib2 ^ nib3;
+          break;
 
         case 4: // 8xy4 | Vx = Vx ADD Vy | only lowest 8 bits (255) are stored
           int sum = nib2 + nib3;
@@ -129,10 +97,12 @@ fetch(); {
             case sum > 255:
               variable_register[nib2] = sum - 255;
               variable_register[0xf] = 1;
+              break;
 
             case sum =< 255:
               variable_register[nib2] = sum;
               variable_register[0xf] = 0;
+              break;
             }
         
         case 5: // 8xy5 |  Vx = Vx SUB Vy :
@@ -142,6 +112,7 @@ fetch(); {
               variable_register[0xf] = 0;
           } 
           variable_register[nib2] = variable_register[nib2] - variable_register[nib3];
+          break;
 
         case 6: // 8xy6 | Vx = Vx SHR 1
          uint8_t LSB = (nib2 & 0b0001)
@@ -150,7 +121,8 @@ fetch(); {
           } else } 
              variable_register[0xf] = 0;
             
-            variable_register[nib4] >> 1;  
+            variable_register[nib4] >> 1;
+            break;
           }
         case 7 // 8xy7 | Vx = Vy
           if (variable_register[nib3] > variable_register[nib2]) {
@@ -159,6 +131,7 @@ fetch(); {
               variable_register[0xf] = 0;
           }
           variable_register[nib3] = variable_register[nib4] - variable_register[nib3];
+          break;
 
         case E: // 8xyE | Vx = Vx SHL 1
           if (MSB == 1){
@@ -167,19 +140,24 @@ fetch(); {
             variable_register[0xf] = 0;
 
           variable_register[nib2] << 1;
+          break;
 
     case 9: // 9xy0 | Skip next instruction if Vx != Vy
       if (variable_register[nib2] != variable_register[nib3]) {
         *program_counter =+ 2;
+        break;
 }
     case A: // Annn | I = nnn
       *index_register = addr;
+      break;
 
     case B: // Bnnn | program_counter = nnn + V0
       *program_counter = addr + variable_register[0x0];
+      break;
 
     case C: // Cxkk | Vx = random byte & kk  
       variable_register[nib2] = d(gen) & opval; // NEED TO ADD BINARY 'AND'
+      break;
 
     case D: // DRW Vx, Vy, nibble
       // read n bytes from memory starting at address stored in I
@@ -199,17 +177,21 @@ fetch(); {
       switch(nib4):
         case 7: // Fx07 | Vx = delay_timer value
           variable_register[nib2] = delay_timer;
+          break;
 
         case A: // Fx0A | Wait for keypress store key value in Vx
   //
         case 5: // Fx15 | delay_timer = Vx
           delay_timer = variable_register[nib2];
+          break;
 
         case 8: // Fx18 | sound_timer = Vx
           sound_timer = variable_register[nib2];
+          break;
 
         case E: // Fx1E | index_register = index_register + Vx
           index_register = index_register + variable_register[nib2];
+          break;
 
         case 9: // Fx29 | index_register = sprite location for digit Vx
   // involves the drawing opcode
