@@ -3,48 +3,31 @@
  - Fetch, Decode, Execute cycle
  - Similar to virtualisation; extension of prior study
 
-# Language: C++
- Wanted to try C++ 
- Abstracted expandable arrays
- Required *pointers
+### Language: C++
 
-# Reference Guides
+### Reference Guides
 
-## tobiasvl's "Guide to making a CHIP-8 emulator"
-Provided a good overview of a CHIP-8
-Untangled some concepts
+#### tobiasvl's "Guide to making a CHIP-8 emulator"
 
-## Cowgod's Chip-8 Technical Reference
-What I mainly used for writing out all the opcodes and specs
+#### Cowgod's Chip-8 Technical Reference
 
-# Lessons Learned
+### Lessons Learned
 
-## Bitwise Operations
-- Manipulating bits by using bitwise operators
+#### Bitwise Operations
 
-### Bit Shifting
-- To isolate each nibble (1/2 Byte) left-most bits must be shifted to the right-most position:
-  `  uint8_t nib1 = (opcode & 0xF000) >> 12;
-    uint8_t nib2 = (opcode & 0x0F00) >> 8; // X
-    uint8_t nib3 = (opcode & 0x00F0) >> 4; // Y
-    uint8_t nib4 = (opcode & 0x000F);      // N
-    uint8_t opval= (opcode & 0x00FF);      // NN
-    uint16_t addr= (opcode & 0x0FFF);      // NNN
+##### Bit Shifting
 `
-## Hexadecimal Notation
-- 0 - F or 0 - 15 || Base 16 numbering system
-- Mathematically (2, 4, 8, 16) it makes sense to think about bytes and opcodes in hexadecimal
-- It is tricky at first, but it makes comprehension of bit shifting much simpler
+#### Hexadecimal Notation
 
-## SDL Library
+#### SDL Library
 - Read it was used widely and stable
 
-## Randomiser
+#### Randomiser
 - For Opcode: Cxkk, a random number is to be generated and added to the value kk
 - I used the C++ <random> library 
 - rand from the stdlib would have sufficed, but I wanted something with real use cases
 
-# Debugger
+### Debugger
 - After reading all ROMs don't automatically work
 - I realised the need for a debugger
 
