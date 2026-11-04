@@ -1,0 +1,16 @@
+[2026-10-25 09:58:32 PM] Testing out the updated yaml file in jrnl
+
+[2026-10-25 09:59:19 PM] I have been attempting to learn CMAKE
+
+[2026-10-25 09:59:40 PM] I need to split out the program files into components
+
+[2026-10-25 10:02:24 PM] I can see the appeal to splitting out the CPU and MemoryBus.
+My original plan was to have Opcodes, Specs, Main.
+But now I think CPU (Regs, Pointers, Timers), Display, Opcodes, Main.
+I'm not sure if splitting the memory bus is necessary yet.
+
+[2026-10-26 06:25:37 AM] I have chosen to implement the cpu separately.
+I am splitting out each register individually for readability.
+
+I feel I am missing the insight to the CPU by simply declaring a range of registers as an array.
+I want to see it as a CPU.
