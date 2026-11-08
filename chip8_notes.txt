@@ -14,3 +14,14 @@ I am splitting out each register individually for readability.
 
 I feel I am missing the insight to the CPU by simply declaring a range of registers as an array.
 I want to see it as a CPU.
+
+[2026-11-06 06:04:51 AM] Doing delay & sound timers - making good progress
+
+[2026-11-06 06:05:17 AM] Effectively finished up the memory component yesterday
+
+[2026-11-06 05:49:06 PM] Questions
+Why are stacks LIFO: what is the purpose
+Why are heaps FIFO?
+
+[2026-11-07 11:33:27 AM] Reading <chronos> & <thread> libs
+Doesn't seem overly clear as to what to do exactly.
