@@ -5,7 +5,7 @@ SRC_DIR  := ../../src
 BUILD    := build
 SRCS     := $(SRC_DIR)/memory.cpp
 OBJS     := $(patsubst $(SRC_DIR)/%.cpp,$(BUILD)/%.o,$(SRCS))
-TARGET   := memory_test
+TARGET   := memory_test 
 
 $(TARGET): $(OBJS)
 	$(CXX) $(OBJS) -o $@ $(LDFLAGS)
