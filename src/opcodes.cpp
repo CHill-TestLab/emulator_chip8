@@ -5,7 +5,7 @@
 #include <random>
 #include <SDL2/SDL.h>
 
-#include <chip8_display.h>
+#include <display.h>
 
 //random number generator
 std::mt19937 gen{std::random_device{}()};

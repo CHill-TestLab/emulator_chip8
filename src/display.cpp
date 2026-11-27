@@ -8,7 +8,7 @@
 int chip8_display() {
   SDL_Init(SDL_INIT_VIDEO);
 
-  SDL_Window* window = SDL_CreateWindow(
+  SDL_Window* window = SDL_CreateWindow (
     "CHIP-8", // Get ROM Name and make title
     SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED,
     640, 320,
@@ -36,7 +36,7 @@ int chip8_display() {
           SDL_RenderFillRect(renderer, &pixel);
         }
       }
-    }
+     }
     SDL_RenderPresent(renderer);
   }
 

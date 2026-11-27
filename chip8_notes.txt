@@ -25,3 +25,5 @@ Why are heaps FIFO?
 
 [2026-11-07 11:33:27 AM] Reading <chronos> & <thread> libs
 Doesn't seem overly clear as to what to do exactly.
+
+[2026-11-27 06:43:49 AM] working on timers, trying to uses chrono lib to track 16667 microseconds
