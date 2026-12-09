@@ -27,7 +27,7 @@ fetch(); {
 
   switch(nib1) {
     case 0:
-      switch(nib4) {
+      switch(nib4)
         case 0:
           clear_screen();
           break;
@@ -180,6 +180,7 @@ fetch(); {
           break;
 
         case A: // Fx0A | Wait for keypress store key value in Vx
+          switch()
   //
         case 5: // Fx15 | delay_timer = Vx
           delay_timer = variable_register[nib2];

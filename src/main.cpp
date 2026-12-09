@@ -39,9 +39,9 @@ int main(){
     decode(*program_counter);
 
    }
-  };
+};
 
-// Prompt User for ROM
+//d Prompt User for ROM
   get_filepath(); {
     std::string path;
     std::cout << "File Path: " << std::endl;
