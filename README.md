@@ -1,3 +1,5 @@
+### WIP (On BackBench - only a couple of opcodes to go ; wanted to prioritise crud ticket queue project)
+
 # Project:  Chip-8 Emulator
  - To learn systems programming basics
  - Fetch, Decode, Execute cycle
