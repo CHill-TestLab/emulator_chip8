@@ -1,6 +1,8 @@
 # CHIP-8 Emulator TODO
 
-Nov 29, 2026 · @Cameron
+I fed the whole project into Claude to tell me everything I need to work on
+
+Nov 29, 2026 · 
 
 This won't compile or link yet. The architecture is the real problem, then the opcode logic, then the missing features. Fixes below are pointers, not solutions.
 
