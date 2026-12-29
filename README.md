@@ -1,4 +1,7 @@
-### WIP (On BackBench - only a couple of opcodes to go ; wanted to prioritise crud ticket queue project)
+WIP (On BackBench - only a couple of opcodes to go  + tonnes of troubleshooting; 
+wanted to prioritise crud ticket queue project)
+
+Most of the interesting code is in the opcodes.cpp 95% done by me
 
 # Project:  Chip-8 Emulator
  - To learn systems programming basics
