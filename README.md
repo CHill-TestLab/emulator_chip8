@@ -18,11 +18,12 @@
 #### Bitwise Operations
 
 ##### Bit Shifting
-`
+
 #### Hexadecimal Notation
 
 #### SDL Library
 - Read it was used widely and stable
+- Had Claude contribute the bones of SDL to get a functioning display
 
 #### Randomiser
 - For Opcode: Cxkk, a random number is to be generated and added to the value kk
